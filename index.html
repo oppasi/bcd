@@ -29,6 +29,13 @@ button{background:var(--tx);color:var(--bg);border:0;border-radius:8px;padding:8
 .sw{overflow-x:auto}
 .note{color:var(--mu);font-size:12px}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid var(--bd);text-align:left}
+.sec{border:2px solid var(--c);overflow:hidden}.sec>h2{margin:-16px -16px 12px;padding:10px 16px;background:var(--c);color:#fff;font-size:16px}
+.top3,.top2{display:grid;gap:6px;margin-bottom:6px}.top3{grid-template-columns:repeat(3,minmax(0,1fr))}.top2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.top3 .kv{text-align:center;padding:8px 2px}.top3 .v{font-size:clamp(17px,5.6vw,24px)}.top2 .mi{width:100%;box-sizing:border-box}
+.tier{border:2px solid var(--t);border-radius:12px;overflow:hidden;margin-bottom:14px;background:color-mix(in srgb,var(--t) 9%,var(--card))}
+.tier h3{margin:0;padding:8px 12px;background:var(--t);color:#fff;font-size:17px;display:flex;justify-content:space-between;align-items:baseline}.tier h3 small{font-size:12px;font-weight:500}
+.cond{display:grid;grid-template-columns:minmax(0,1fr) 68px 80px;gap:8px;align-items:center;padding:8px 12px;font-weight:600}
+.cond select{font-size:22px;text-align:center;padding:2px 4px}.cond input{width:100%;box-sizing:border-box;font-size:18px;text-align:right}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 </head>
@@ -36,18 +43,20 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;borde
 <main>
 <div id="status" class="card"><div class="big" id="stTxt">불러오는 중…</div><div id="chips" class="chips"></div></div>
 
-<div class="card">
-<div class="grid">
+<div class="card sec" style="--c:#1d4ed8"><h2>현재 지표</h2>
+<div class="top3">
 <div class="kv"><div class="l">공포탐욕지수</div><div class="v" id="vF">-</div></div>
-<div class="kv"><div class="l">QQQ 종가</div><div class="v" id="vP">-</div></div>
-<div class="kv"><div class="l">이동평균선 (수정 가능)</div><div class="v"><input id="inM" class="mi" type="number" step="0.01"></div></div>
 <div class="kv"><div class="l">150일선 괴리율</div><div class="v" id="vG">-</div></div>
 <div class="kv"><div class="l">주봉 RSI(14)</div><div class="v" id="vR">-</div></div>
+</div>
+<div class="top2">
+<div class="kv"><div class="l">QQQ 종가</div><div class="v" id="vP">-</div></div>
+<div class="kv"><div class="l">150일선 (수정 가능)</div><div class="v"><input id="inM" class="mi" type="number" step="0.01"></div></div>
 </div>
 <div class="row"><span class="note" id="asof"></span><button id="rf" style="margin-left:auto">새로고침</button></div>
 </div>
 
-<div class="card"><h2>데이터 넣기</h2>
+<div class="card sec" style="--c:#0f766e"><h2>데이터 넣기</h2>
 <p class="note">QQQ 일봉 CSV를 올리면 종가, 150일선, 주봉 RSI, 차트를 직접 계산해요. Investing.com, Nasdaq, Yahoo 형식의 열 이름을 읽으며, 2년 이상 기간을 권장해요.</p>
 <input type="file" id="csv" accept=".csv,text/csv">
 <div class="grid" style="margin-top:10px">
@@ -57,15 +66,15 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;borde
 <label class="man">주봉 RSI<input id="mR" type="number" min="0" max="100" step="0.1"></label>
 </div><div id="msg" role="status"></div></div>
 
-<div class="card"><h2>공포탐욕지수 (CNN)</h2><div id="gauge" style="max-width:420px;margin:0 auto"></div></div>
+<div class="card sec" style="--c:#7e22ce"><h2>공포탐욕지수 (CNN)</h2><div id="gauge" style="max-width:420px;margin:0 auto"></div></div>
 
-<div class="card"><h2>QQQ 주봉 · 150일선 · RSI</h2><div class="btns"><button data-r="13">3개월</button><button data-r="26">6개월</button><button data-r="52">1년</button><button data-r="0">전체</button></div><div id="ro"></div><div id="charts"><div id="chart"></div><div id="rsi"></div></div><p class="note">두 손가락으로 벌리거나 오므려 기간을 조절하고, 한 손가락으로 좌우로 밀어 이동해요. 캔들을 탭하면 그날의 괴리율·RSI가 표시돼요.</p></div>
+<div class="card sec" style="--c:#3730a3"><h2>QQQ 주봉 · 150일선 · RSI</h2><div class="btns"><button data-r="13">3개월</button><button data-r="26">6개월</button><button data-r="52">1년</button><button data-r="0">전체</button></div><div id="ro"></div><div id="charts"><div id="chart"></div><div id="rsi"></div></div><p class="note">두 손가락으로 벌리거나 오므려 기간을 조절하고, 한 손가락으로 좌우로 밀어 이동해요. 캔들을 탭하면 그날의 괴리율·RSI가 표시돼요.</p></div>
 
-<div class="card"><h2>조건 설정</h2>
+<div class="card sec" style="--c:#334155"><h2>조건 설정</h2>
 <div id="cfg"></div>
 <div class="row"><button id="rs">기본값으로</button></div>
 <p class="note">매수·매수 준비는 세 조건을 모두 충족할 때, 매수 금지는 하나라도 충족할 때 표시됩니다. 우선순위는 매수 → 매수 준비 → 매수 금지입니다. 괴리율은 (종가−150일선)/150일선이며 아래로 벗어나면 음수입니다. 설정은 이 브라우저에 저장됩니다.</p></div>
-<div class="card" id="auto"><h2>자동 업데이트 (API 키 입력)</h2>
+<div class="card sec" id="auto" style="--c:#9d174d"><h2>자동 업데이트 (API 키 입력)</h2>
 <p class="note">twelvedata.com에서 무료 API 키를 발급받아 한 번만 저장하면, 열 때마다 가장 최근 QQQ 종가를 받아 150일선과 괴리율을 다시 계산해요. 키는 이 브라우저에만 저장돼요. 공포탐욕지수는 직접 입력해 주세요.</p>
 <div class="row"><input id="key" type="password" placeholder="API 키" style="width:220px" autocomplete="off"><button id="ks">저장하고 갱신</button></div><p class="note" id="keyNote"></p></div>
 </main>
@@ -73,7 +82,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;borde
 var DEF={ban:[['>',25],['>',10],['>',35]],prep:[['<=',25],['<=',10],['<=',35]],buy:[['<',10],['<',5],['<=',30]]};
 var NAMES=['공포탐욕지수','150일선 괴리율(%)','주봉 RSI'];
 var TIERS=[['buy','매수'],['prep','매수 준비'],['ban','매수 금지']];
-var OPS={'>':'초과 (>)','>=':'이상 (>=)','<':'미만 (<)','<=':'이하 (<=)'};
+var OPS={'>':'>','>=':'≥','<':'<','<=':'≤'};
+var TC={buy:['#15803d','모두 충족'],prep:['#b45309','모두 충족'],ban:['#b91c1c','하나라도 충족']};
 var S=JSON.parse(JSON.stringify(DEF)),D=null,V={a:0,b:1},SEL=null,W=520,L=40,R=66,pw=W-L-R;
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 try{var s0=JSON.parse(ls('cfg')||'null');if(s0&&s0.buy&&s0.prep&&s0.ban)S=s0}catch(e){}
@@ -88,13 +98,13 @@ function evalTier(t){var v=vals(),r=S[t].map(function(c,i){return v[i]!=null&&cm
 function el(id){return document.getElementById(id)}
 function fmt(n,d){return Number(n).toFixed(d==null?2:d)}
 function sg(n){return (n>0?'+':'')+fmt(n)}
-function renderCfg(){var h='';TIERS.forEach(function(t){h+='<div class="row"><b>'+t[1]+'</b>';S[t[0]].forEach(function(c,i){h+='<span>'+NAMES[i]+'</span><select data-t="'+t[0]+'" data-i="'+i+'">'+Object.keys(OPS).map(function(o){return '<option value="'+o+'"'+(o==c[0]?' selected':'')+'>'+OPS[o]+'</option>'}).join('')+'</select><input type="number" step="0.1" data-t="'+t[0]+'" data-i="'+i+'" value="'+c[1]+'">'});h+='</div>'});el('cfg').innerHTML=h;
+function renderCfg(){var h='';TIERS.forEach(function(t){var k=t[0];h+='<div class="tier" style="--t:'+TC[k][0]+'"><h3>'+t[1]+'<small>'+TC[k][1]+'</small></h3>';S[k].forEach(function(c,i){var at=' data-t="'+k+'" data-i="'+i+'" aria-label="'+t[1]+' '+NAMES[i];h+='<div class="cond"><span>'+NAMES[i]+'</span><select'+at+' 부등호">'+Object.keys(OPS).map(function(o){return '<option value="'+o+'"'+(o==c[0]?' selected':'')+'>'+OPS[o]+'</option>'}).join('')+'</select><input type="number" step="0.1"'+at+' 기준값" value="'+Number(c[1])+'"></div>'});h+='</div>'});el('cfg').innerHTML=h;
  el('cfg').querySelectorAll('select,input').forEach(function(n){n.onchange=function(){var c=S[n.dataset.t][n.dataset.i];if(n.tagName=='SELECT')c[0]=n.value;else c[1]=parseFloat(n.value);ls('cfg',JSON.stringify(S));render()}})}
 function render(){if(!D)return;var v=vals(),b=evalTier('buy'),p=evalTier('prep'),n=evalTier('ban'),st,col,tk;
  if(b.all){st='매수';col='--buy';tk='buy'}else if(p.all){st='매수 준비';col='--prep';tk='prep'}else if(n.any){st='매수 금지';col='--ban';tk='ban'}else{st='대기';col='--neu';tk='prep'}
  if(!b.all&&!p.all&&!n.any&&v.some(function(x){return x==null})){st='값이 더 필요해요';col='--neu'}
  var t=evalTier(tk);el('stTxt').textContent=st;el('stTxt').style.color='var('+col+')';el('status').style.borderColor='var('+col+')';
- el('chips').innerHTML=t.r.map(function(x,i){var c=S[tk][i];return '<span class="chip '+(x?'y':'n')+'">'+(x?'✓ ':'✗ ')+NAMES[i]+' '+c[0]+' '+c[1]+'</span>'}).join('');
+ el('chips').innerHTML=t.r.map(function(x,i){var c=S[tk][i];return '<span class="chip '+(x?'y':'n')+'">'+(x?'✓ ':'✗ ')+NAMES[i]+' '+OPS[c[0]]+' '+c[1]+'</span>'}).join('');
  el('vF').textContent=v[0]==null?'-':fmt(v[0],0);el('vP').textContent=D.price==null?'-':'$'+fmt(D.price);el('vG').textContent=v[1]==null?'-':sg(v[1])+'%';el('vR').textContent=v[2]==null?'-':fmt(v[2],1);
  [['inM',maE(),2],['mF',D.fng,0],['mP',D.price,2],['mR',D.rsi,1]].forEach(function(q){if(document.activeElement!==el(q[0]))el(q[0]).value=q[1]==null?'':fmt(q[1],q[2])});
  el('asof').textContent=(D.asOf?'기준일 '+D.asOf+', ':'')+(D.src||'직접 입력값')+(D.mo!=null?', 150일선 수동 수정값 적용 중':'');
